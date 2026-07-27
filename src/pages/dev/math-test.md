@@ -30,3 +30,22 @@ A code block:
 def sgd_step(theta, grad, lr):
     return theta - lr * grad
 ```
+
+## Theorem environments
+
+:::definition[Smoothness]
+A function $f$ is $L$-smooth if $\norm{\nabla f(x) - \nabla f(y)} \le L \norm{x - y}$.
+:::
+
+:::theorem[Convergence of SGD]{#thm-sgd}
+Under $L$-smoothness and bounded variance $\sigma^2$, SGD with step size $\eta$ satisfies
+$\E[\norm{\nabla f(x_T)}^2] \le \eps$.
+:::
+
+:::lemma
+Every convergent sequence is bounded.
+:::
+
+:::proof
+Immediate from the descent lemma.
+:::

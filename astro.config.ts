@@ -1,13 +1,15 @@
 import { defineConfig } from "astro/config";
 import remarkMath from "remark-math";
+import remarkDirective from "remark-directive";
 import rehypeKatex from "rehype-katex";
 import { site } from "./src/lib/site";
 import { katexMacros } from "./src/lib/katex-macros";
+import { remarkTheorems } from "./src/plugins/remark-theorems";
 
 export default defineConfig({
   site: site.url,
   markdown: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, remarkDirective, remarkTheorems],
     rehypePlugins: [
       [
         rehypeKatex,

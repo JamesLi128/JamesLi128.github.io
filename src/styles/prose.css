@@ -59,3 +59,64 @@
   font-weight: var(--shiki-dark-font-weight) !important;
   text-decoration: var(--shiki-dark-text-decoration) !important;
 }
+
+.prose {
+  counter-reset: thm;
+}
+
+.thm {
+  margin: var(--space-6) 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+}
+
+.thm-theorem,
+.thm-lemma,
+.thm-proposition,
+.thm-corollary,
+.thm-definition,
+.thm-remark {
+  counter-increment: thm;
+}
+
+.thm-head {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--space-2);
+}
+
+.thm-head::before {
+  content: attr(data-kind) " " counter(thm) ".";
+  margin-right: 0.4ch;
+}
+
+.thm-proof .thm-head::before {
+  content: attr(data-kind) ".";
+}
+
+.thm-head em {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.thm-theorem,
+.thm-proposition,
+.thm-lemma,
+.thm-corollary {
+  font-style: italic;
+}
+
+.thm-proof {
+  border-left-color: var(--rule);
+  color: var(--ink-muted);
+}
+
+.thm-proof > :last-child::after {
+  content: " ∎";
+}
+
+.thm > :last-child {
+  margin-bottom: 0;
+}
