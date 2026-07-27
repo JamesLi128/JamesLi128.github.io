@@ -17,7 +17,7 @@
 - Site URL is `https://jamesli128.github.io` with **no base path**. Never introduce a `base` config value.
 - No UI framework. No Tailwind. No CSS-in-JS. Styling is hand-written CSS with custom properties.
 - The only JavaScript shipped to the browser is the theme toggle and the pre-paint theme script. Any other client-side script is a plan violation.
-- **No literal colour values outside `src/styles/tokens.css`.** Every other file references `var(--token)`.
+- **No literal colour values in any `.css` file or `<style>` block except `src/styles/tokens.css`.** Every other stylesheet references `var(--token)`. Standalone SVG assets under `public/` are exempt — they are images, not stylesheets.
 - Math renders at build time. No client-side KaTeX or MathJax.
 - Third-party assets (fonts, KaTeX CSS and fonts) are self-hosted through the bundler. No CDN `<link>` tags.
 - Theorem numbering uses one shared CSS counter across all numbered kinds, matching `amsthm` default behaviour.
@@ -32,6 +32,7 @@
 |---|---|
 | `astro.config.ts` | Astro config: site URL, integrations, markdown pipeline wiring |
 | `src/lib/site.ts` | Site metadata and outbound links. Single source for name, email, profile URLs |
+| `src/lib/posts.ts` | Blog collection access and date formatting. Kept out of `site.ts` so metadata stays data-only |
 | `src/lib/katex-macros.ts` | KaTeX macro definitions. Sole input to the renderer's macro config |
 | `src/plugins/remark-theorems.ts` | Directive → HTML transform for theorem environments. Depends only on mdast types |
 | `src/data/publications.ts` | Publication records and their type. Data only, no rendering |
@@ -1229,14 +1230,14 @@ git commit -m "feat: theorem environments via remark directives with shared numb
 ## Task 5: Blog collection, index, and post pages
 
 **Files:**
-- Create: `src/content.config.ts`, `src/content/blog/web-development-with-ai.md`
+- Create: `src/content.config.ts`, `src/lib/posts.ts`, `src/content/blog/web-development-with-ai.md`
 - Create: `src/components/PostRow.astro`, `src/components/TableOfContents.astro`, `src/layouts/Post.astro`
 - Create: `src/pages/blog/index.astro`, `src/pages/blog/[...slug].astro`
 - Test: `tests/build/blog.test.ts`
 
 **Interfaces:**
 - Consumes: `Prose.astro` styles (Task 3), theorem styles (Task 4).
-- Produces: the `blog` collection with schema `{ title: string; date: Date; description: string; draft: boolean }`. Task 7 (home) and Task 8 (RSS) both call `getCollection("blog")` and rely on `entry.id` being the filename slug and on drafts being filtered by the caller.
+- Produces: `src/lib/posts.ts` exporting `getPublishedPosts()` and `formatDate(date)`, plus the `blog` collection with schema `{ title: string; date: Date; description: string; draft: boolean }`. Task 7 (home) and Task 8 (RSS) both call `getCollection("blog")` and rely on `entry.id` being the filename slug and on drafts being filtered by the caller.
 
 - [ ] **Step 1: Define the collection schema**
 
@@ -1261,7 +1262,8 @@ export const collections = { blog };
 
 - [ ] **Step 2: Add a shared helper for published posts**
 
-Append to `src/lib/site.ts`:
+Create `src/lib/posts.ts`. This is a separate module from `site.ts` — the spec's module
+boundaries make `site.ts` metadata-only, so collection access lives on its own.
 
 ```ts
 import { getCollection, type CollectionEntry } from "astro:content";
@@ -1377,7 +1379,7 @@ Create `src/layouts/Post.astro`:
 ---
 import type { MarkdownHeading } from "astro";
 import TableOfContents from "../components/TableOfContents.astro";
-import { formatDate } from "../lib/site";
+import { formatDate } from "../lib/posts";
 import Base from "./Base.astro";
 import "../styles/prose.css";
 
@@ -1439,7 +1441,7 @@ Create `src/pages/blog/[...slug].astro`:
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import Post from "../../layouts/Post.astro";
-import { getPublishedPosts } from "../../lib/site";
+import { getPublishedPosts } from "../../lib/posts";
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getPublishedPosts();
@@ -1466,7 +1468,7 @@ Create `src/components/PostRow.astro`:
 
 ```astro
 ---
-import { formatDate } from "../lib/site";
+import { formatDate } from "../lib/posts";
 
 interface Props {
   slug: string;
@@ -1526,7 +1528,7 @@ Create `src/pages/blog/index.astro`:
 ---
 import PostRow from "../../components/PostRow.astro";
 import Base from "../../layouts/Base.astro";
-import { getPublishedPosts } from "../../lib/site";
+import { getPublishedPosts } from "../../lib/posts";
 
 const posts = await getPublishedPosts();
 const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))].sort(
@@ -1911,7 +1913,7 @@ git commit -m "feat: publications data and listing page"
 - Test: `tests/build/home.test.ts`
 
 **Interfaces:**
-- Consumes: `site` and `getPublishedPosts` (Tasks 1, 5), `publications` (Task 6), `PublicationItem` and `PostRow` (Tasks 5, 6).
+- Consumes: `site` (Task 1), `getPublishedPosts` from `src/lib/posts.ts` (Task 5), `publications` (Task 6), `PublicationItem` and `PostRow` (Tasks 5, 6).
 - Produces: nothing consumed by later tasks.
 
 - [ ] **Step 1: Copy the CV across from the old repository**
@@ -1954,7 +1956,8 @@ import PostRow from "../components/PostRow.astro";
 import PublicationItem from "../components/PublicationItem.astro";
 import { publications } from "../data/publications";
 import Base from "../layouts/Base.astro";
-import { getPublishedPosts, site } from "../lib/site";
+import { getPublishedPosts } from "../lib/posts";
+import { site } from "../lib/site";
 
 const posts = (await getPublishedPosts()).slice(0, 3);
 const selected = [...publications].sort((a, b) => b.year - a.year).slice(0, 3);
@@ -2158,7 +2161,7 @@ git commit -m "feat: home page with intro, selected publications, and recent wri
 - Test: `tests/build/feeds.test.ts`
 
 **Interfaces:**
-- Consumes: `getPublishedPosts` and `site` (Tasks 1, 5).
+- Consumes: `getPublishedPosts` from `src/lib/posts.ts` (Task 5) and `site` (Task 1).
 - Produces: nothing consumed by later tasks.
 
 - [ ] **Step 1: Add the sitemap integration**
@@ -2184,7 +2187,8 @@ Create `src/pages/rss.xml.ts`:
 ```ts
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { getPublishedPosts, site } from "../lib/site";
+import { getPublishedPosts } from "../lib/posts";
+import { site } from "../lib/site";
 
 export async function GET(context: APIContext) {
   const posts = await getPublishedPosts();
@@ -2557,4 +2561,4 @@ Checked against `docs/superpowers/specs/2026-07-27-personal-website-design.md`:
 - Spec requirement "keep the math renderer isolated to a single configuration point" is satisfied by the single `rehypeKatex` entry in `astro.config.ts` and the standalone `katex-macros.ts`.
 - Spec non-goal "no tags or categories" — no task introduces them. The migrated post's original `tags` and `category` fields are dropped by the Task 5 frontmatter.
 - Spec placeholders (Scholar, LinkedIn, headshot) are created in Tasks 1 and 7 and documented in the Task 10 README.
-- Type consistency: `getPublishedPosts` and `formatDate` are defined in Task 5 Step 2 and used with those exact names in Tasks 5, 7, and 8. `Publication`, `AUTHOR`, and `publications` are defined in Task 6 Step 1 and used in Tasks 6 and 7. `remarkTheorems` is defined in Task 4 Step 3 and registered in Task 4 Step 5. `PostRow` props (`slug`, `title`, `description`, `date`) match both call sites.
+- Type consistency: `getPublishedPosts` and `formatDate` live in `src/lib/posts.ts`, defined in Task 5 Step 2 and used with those exact names in Tasks 5, 7, and 8. `Publication`, `AUTHOR`, and `publications` are defined in Task 6 Step 1 and used in Tasks 6 and 7. `remarkTheorems` is defined in Task 4 Step 3 and registered in Task 4 Step 5. `PostRow` props (`slug`, `title`, `description`, `date`) match both call sites.
