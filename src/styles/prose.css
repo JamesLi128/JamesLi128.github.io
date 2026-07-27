@@ -1,0 +1,61 @@
+.prose {
+  max-width: var(--w-prose);
+  font-family: var(--font-serif);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+}
+
+.prose h2 {
+  font-size: var(--fs-xl);
+  margin: var(--space-12) 0 var(--space-3);
+}
+
+.prose h3 {
+  font-size: var(--fs-lg);
+  margin: var(--space-8) 0 var(--space-2);
+}
+
+.prose p {
+  margin: 0 0 var(--space-4);
+}
+
+.prose blockquote {
+  margin: var(--space-6) 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.prose pre {
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: var(--fs-sm);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose :where(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--space-2) 0;
+}
+
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
