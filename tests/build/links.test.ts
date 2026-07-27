@@ -1,28 +1,46 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
-function htmlFiles(dir: string): string[] {
+function walkFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((entry) => {
     const path = join(dir, entry);
-    if (statSync(path).isDirectory()) return htmlFiles(path);
-    return path.endsWith(".html") ? [path] : [];
+    if (statSync(path).isDirectory()) return walkFiles(path);
+    return [path];
   });
 }
 
-function resolves(href: string): boolean {
+function htmlFiles(dir: string): string[] {
+  return walkFiles(dir).filter((path) => path.endsWith(".html"));
+}
+
+// Every real output path in `dist/`, as exact strings relative to `dist/`
+// with `/` separators, built by walking the directory once. `existsSync`
+// alone can't be trusted for this check: on a case-insensitive filesystem
+// (e.g. this machine's default APFS), `existsSync("dist/Blog")` returns
+// true even though only `dist/blog` was ever built, so a case-mismatched
+// href would pass here and then 404 on GitHub Pages, which serves from a
+// case-sensitive origin. Comparing hrefs against this pre-walked set with
+// exact string equality removes the filesystem's case-folding from the
+// equation entirely.
+function realPaths(dir: string): Set<string> {
+  return new Set(
+    walkFiles(dir).map((path) => relative(dir, path).split(sep).join("/")),
+  );
+}
+
+function resolves(href: string, paths: Set<string>): boolean {
   const path = href.split("#")[0].split("?")[0];
-  if (path === "" || path === "/") return existsSync("dist/index.html");
-  const base = join("dist", path);
+  if (path === "" || path === "/") return paths.has("index.html");
+  const rel = path.replace(/^\//, "").replace(/\/$/, "");
   return (
-    existsSync(base) ||
-    existsSync(`${base}.html`) ||
-    existsSync(join(base, "index.html"))
+    paths.has(rel) || paths.has(`${rel}.html`) || paths.has(`${rel}/index.html`)
   );
 }
 
 describe("internal links", () => {
   const pages = htmlFiles("dist");
+  const paths = realPaths("dist");
 
   it("builds more than one page", () => {
     expect(pages.length).toBeGreaterThan(4);
@@ -35,7 +53,7 @@ describe("internal links", () => {
       for (const match of html.matchAll(/href="(\/[^"]*)"/g)) {
         const href = match[1];
         if (href.startsWith("//")) continue;
-        if (!resolves(href)) broken.push(`${page} -> ${href}`);
+        if (!resolves(href, paths)) broken.push(`${page} -> ${href}`);
       }
     }
     expect(broken).toEqual([]);
@@ -53,7 +71,7 @@ describe("internal links", () => {
       for (const match of html.matchAll(/src="(\/[^"]*)"/g)) {
         const src = match[1];
         if (src.startsWith("//")) continue;
-        if (!resolves(src)) broken.push(`${page} -> ${src}`);
+        if (!resolves(src, paths)) broken.push(`${page} -> ${src}`);
       }
     }
     expect(broken).toEqual([]);
