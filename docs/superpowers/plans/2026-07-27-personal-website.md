@@ -2385,15 +2385,19 @@ git commit -m "test: fail the build on broken internal links"
 
 ---
 
-## Task 10: Deploy to GitHub Pages
+## Task 10: CI workflow and README
 
 **Files:**
-- Create: `.github/workflows/deploy.yml`
-- Modify: `README.md`
+- Create: `.github/workflows/deploy.yml`, `README.md`
 
 **Interfaces:**
 - Consumes: `npm test` and `npm run build` from all prior tasks.
-- Produces: a live site.
+- Produces: the workflow the post-merge deploy runs.
+
+**Scope note:** this task writes and commits the workflow and README only. Creating the
+GitHub repository, pushing, enabling Pages, and verifying the live site happen after the
+final whole-branch review and the merge to `main` — see "Post-merge deploy" at the end of
+this plan. **Do not run any `gh` command in this task.** Stop after Step 2 and commit.
 
 - [ ] **Step 1: Write the workflow**
 
@@ -2506,49 +2510,20 @@ Visit `/dev/math-test` locally to check macros render as expected.
 - Google Scholar and LinkedIn URLs in `src/lib/site.ts`
 ````
 
-- [ ] **Step 3: Create the GitHub repository and push**
+- [ ] **Step 3: Verify the workflow parses and the suite still passes**
 
 ```bash
-gh repo create JamesLi128.github.io --public --source=. --remote=origin --push
+npx --yes js-yaml .github/workflows/deploy.yml > /dev/null && echo "workflow yaml ok"
+npm test
 ```
 
-- [ ] **Step 4: Enable Pages with the Actions source**
+Expected: `workflow yaml ok`, then the full suite passes. Do not run any `gh` command.
 
-```bash
-gh api -X POST repos/JamesLi128/JamesLi128.github.io/pages -f build_type=workflow
-```
-
-If this returns 409 because Pages is already configured, update instead:
-
-```bash
-gh api -X PUT repos/JamesLi128/JamesLi128.github.io/pages -f build_type=workflow
-```
-
-- [ ] **Step 5: Watch the deploy**
-
-```bash
-gh run watch --exit-status
-```
-
-Expected: both jobs succeed. If `npm ci` fails, `package-lock.json` was not committed — commit it and push.
-
-- [ ] **Step 6: Verify the live site**
-
-```bash
-curl -sS -o /dev/null -w '%{http_code}\n' https://jamesli128.github.io/
-curl -sS -o /dev/null -w '%{http_code}\n' https://jamesli128.github.io/publications/
-curl -sS -o /dev/null -w '%{http_code}\n' https://jamesli128.github.io/blog/web-development-with-ai/
-curl -sS https://jamesli128.github.io/ | grep -c 'katex\|Haolin'
-```
-
-Expected: three `200` responses and a non-zero grep count. Pages can take a minute to propagate on first publish; retry before investigating.
-
-- [ ] **Step 7: Commit any fixes and push**
+- [ ] **Step 4: Commit**
 
 ```bash
 git add -A
-git commit -m "ci: build, test, and deploy to GitHub Pages"
-git push
+git commit -m "ci: add Pages deploy workflow and README"
 ```
 
 ---
@@ -2562,3 +2537,59 @@ Checked against `docs/superpowers/specs/2026-07-27-personal-website-design.md`:
 - Spec non-goal "no tags or categories" — no task introduces them. The migrated post's original `tags` and `category` fields are dropped by the Task 5 frontmatter.
 - Spec placeholders (Scholar, LinkedIn, headshot) are created in Tasks 1 and 7 and documented in the Task 10 README.
 - Type consistency: `getPublishedPosts` and `formatDate` live in `src/lib/posts.ts`, defined in Task 5 Step 2 and used with those exact names in Tasks 5, 7, and 8. `Publication`, `AUTHOR`, and `publications` are defined in Task 6 Step 1 and used in Tasks 6 and 7. `remarkTheorems` is defined in Task 4 Step 3 and registered in Task 4 Step 5. `PostRow` props (`slug`, `title`, `description`, `date`) match both call sites.
+
+---
+
+## Post-merge deploy
+
+Run these steps only after the final whole-branch review is clean and `build-site` has
+been merged into `main`. They create a public repository and publish the site.
+
+- [ ] **Step 1: Create the GitHub repository and push `main`**
+
+```bash
+git checkout main
+git merge --no-ff build-site -m "Merge build-site: new Astro personal website"
+gh repo create JamesLi128.github.io --public --source=. --remote=origin --push
+```
+
+- [ ] **Step 2: Enable Pages with the Actions source**
+
+```bash
+gh api -X POST repos/JamesLi128/JamesLi128.github.io/pages -f build_type=workflow
+```
+
+If this returns 409 because Pages is already configured, update instead:
+
+```bash
+gh api -X PUT repos/JamesLi128/JamesLi128.github.io/pages -f build_type=workflow
+```
+
+- [ ] **Step 3: Watch the deploy**
+
+```bash
+gh run watch --exit-status
+```
+
+Expected: both jobs succeed. If `npm ci` fails, `package-lock.json` was not committed — commit it and push.
+
+- [ ] **Step 4: Verify the live site**
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' https://jamesli128.github.io/
+curl -sS -o /dev/null -w '%{http_code}\n' https://jamesli128.github.io/publications/
+curl -sS -o /dev/null -w '%{http_code}\n' https://jamesli128.github.io/blog/web-development-with-ai/
+curl -sS https://jamesli128.github.io/ | grep -c 'katex\|Haolin'
+```
+
+Expected: three `200` responses and a non-zero grep count. Pages can take a minute to propagate on first publish; retry before investigating.
+
+- [ ] **Step 5: Commit any fixes and push**
+
+```bash
+git add -A
+git commit -m "ci: build, test, and deploy to GitHub Pages"
+git push
+```
+
+---
