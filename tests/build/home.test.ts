@@ -32,5 +32,12 @@ describe("home page", () => {
     expect(existsSync("dist/Haolin_Li_CV.pdf")).toBe(true);
     expect(existsSync("dist/haolin.svg")).toBe(true);
     expect(html).toContain('src="/haolin.svg"');
+
+    // Magic-byte check: catches a truncated or corrupted PDF (e.g. a
+    // zero-byte file) without asserting a size floor. The real CV is
+    // currently a small 591-byte placeholder stub, so a size assertion
+    // would fail today for reasons unrelated to any defect.
+    const cvHeader = readFileSync("dist/Haolin_Li_CV.pdf").subarray(0, 4).toString("ascii");
+    expect(cvHeader).toBe("%PDF");
   });
 });
