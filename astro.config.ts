@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
+import { site } from "./src/lib/site";
 
 export default defineConfig({
-  site: "https://jamesli128.github.io",
+  site: site.url,
 });
