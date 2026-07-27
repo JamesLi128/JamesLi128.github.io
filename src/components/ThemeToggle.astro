@@ -1,0 +1,35 @@
+<button id="theme-toggle" type="button" aria-label="Switch colour theme">
+  <span aria-hidden="true" data-icon-light>Light</span>
+  <span aria-hidden="true" data-icon-dark>Dark</span>
+</button>
+
+<style>
+  button {
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    padding: var(--space-1) var(--space-2);
+  }
+  button:hover {
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+  :global(:root[data-theme="light"]) [data-icon-dark],
+  :global(:root[data-theme="dark"]) [data-icon-light] {
+    display: none;
+  }
+</style>
+
+<script>
+  const button = document.getElementById("theme-toggle");
+  button?.addEventListener("click", () => {
+    const next =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+  });
+</script>

@@ -1,0 +1,25 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <span class="mono">© {year} Haolin Li</span>
+  <a class="mono" href="/rss.xml">RSS</a>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-16);
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--rule);
+  }
+  footer a {
+    color: var(--ink-faint);
+    text-decoration: none;
+  }
+  footer a:hover {
+    color: var(--accent);
+  }
+</style>

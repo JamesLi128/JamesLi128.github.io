@@ -1,0 +1,29 @@
+---
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "katex/dist/katex.min.css";
+import "../styles/global.css";
+import { site } from "../lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: "website" | "article";
+}
+
+const { title, description = site.description, ogType = "website" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary" />
+<link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
