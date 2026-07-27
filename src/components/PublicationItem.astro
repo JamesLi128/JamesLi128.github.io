@@ -1,0 +1,89 @@
+---
+import { AUTHOR, type Publication } from "../data/publications";
+
+interface Props {
+  publication: Publication;
+}
+
+const { publication } = Astro.props;
+const links = Object.entries(publication.links ?? {}) as [string, string][];
+const labels: Record<string, string> = {
+  arxiv: "arXiv",
+  pdf: "PDF",
+  doi: "DOI",
+  code: "Code",
+};
+---
+
+<li>
+  <h3>{publication.title}</h3>
+  <p class="authors">
+    {
+      publication.authors.map((author, index) => (
+        <>
+          {index > 0 && ", "}
+          {author === AUTHOR ? <strong>{author}</strong> : author}
+        </>
+      ))
+    }
+  </p>
+  <p class="venue">
+    {publication.status && <span class="status">{publication.status}</span>}
+    {publication.venue}, {publication.year}
+  </p>
+  {
+    links.length > 0 && (
+      <p class="links">
+        {links.map(([kind, href]) => (
+          <a class="mono" href={href}>
+            {labels[kind] ?? kind}
+          </a>
+        ))}
+      </p>
+    )
+  }
+</li>
+
+<style>
+  li {
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 {
+    font-size: var(--fs-lg);
+    margin: 0 0 var(--space-2);
+  }
+  p {
+    margin: 0 0 var(--space-1);
+    font-size: var(--fs-sm);
+  }
+  .authors {
+    color: var(--ink);
+  }
+  .authors strong {
+    font-weight: 600;
+  }
+  .venue {
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+  .status {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--ink-faint);
+    margin-right: var(--space-2);
+  }
+  .links {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .links a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+</style>
