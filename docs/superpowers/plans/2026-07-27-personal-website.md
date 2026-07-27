@@ -22,7 +22,7 @@
 - Third-party assets (fonts, KaTeX CSS and fonts) are self-hosted through the bundler. No CDN `<link>` tags.
 - Theorem numbering uses one shared CSS counter across all numbered kinds, matching `amsthm` default behaviour.
 - Commit after every task. Conventional-commit prefixes (`feat:`, `test:`, `chore:`, `fix:`).
-- Placeholder values are intentional and must be left as written: Google Scholar URL, LinkedIn URL, and the headshot at `public/haolin.jpg`.
+- Placeholder values are intentional and must be left as written: Google Scholar URL, LinkedIn URL, and the headshot placeholder at `public/haolin.svg`.
 
 ---
 
@@ -1907,7 +1907,7 @@ git commit -m "feat: publications data and listing page"
 ## Task 7: Home page
 
 **Files:**
-- Create: `src/pages/index.astro`, `public/haolin.jpg` (placeholder), `public/Haolin_Li_CV.pdf`
+- Create: `src/pages/index.astro`, `public/haolin.svg` (placeholder), `public/Haolin_Li_CV.pdf`
 - Test: `tests/build/home.test.ts`
 
 **Interfaces:**
