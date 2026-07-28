@@ -45,9 +45,17 @@ const labels: Record<string, string> = {
 </li>
 
 <style>
+  /* Matches PostRow: negative inline margin so the hover tint bleeds past the
+     text edge instead of clipping to it. */
   li {
-    padding: var(--space-6) 0;
+    margin: 0 calc(-1 * var(--space-4));
+    padding: var(--space-6) var(--space-4);
     border-bottom: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    transition: background-color 120ms ease;
+  }
+  li:hover {
+    background: var(--hover);
   }
   h3 {
     font-size: var(--fs-lg);
@@ -67,23 +75,38 @@ const labels: Record<string, string> = {
     color: var(--ink-muted);
     font-style: italic;
   }
+  /* Clay badge - one of only three uses of --accent-warm. 4.98:1 on the soft
+     fill, which clears AA for this 13px (i.e. not "large") text. */
   .status {
+    display: inline-block;
     font-style: normal;
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
-    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    background: var(--accent-warm-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.5em;
     margin-right: var(--space-2);
   }
   .links {
     display: flex;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
   }
+  /* Bordered chips rather than bare links: this is where the surface idea
+     shows up in the lists without spending a second colour on it. */
   .links a {
     color: var(--accent);
     text-decoration: none;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.15em 0.6em;
+    transition: border-color 120ms ease;
   }
   .links a:hover {
-    text-decoration: underline;
+    border-color: var(--accent);
   }
 </style>

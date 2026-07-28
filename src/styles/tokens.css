@@ -10,6 +10,23 @@
   --accent-hover: #154768;
   --selection: #dce8f2;
 
+  /* Warm secondary. Never marks anything clickable - --accent is the only
+     link colour. This one is reserved for three jobs: section eyebrows, the
+     publication status badge, and the active-nav marker.
+     5.95:1 vs --bg, 5.50:1 vs --band, 5.40:1 vs --hover, 4.98:1 vs
+     --accent-warm-soft - AA on every surface it is allowed to sit on. The
+     badge text is 13px, i.e. not "large", so 4.5:1 on the fill is the bar. */
+  --accent-warm: #954d31;
+  --accent-warm-soft: #f0e4dd;
+
+  /* Surfaces. --ink-faint is 4.49:1 on --band and so must not be used there;
+     --ink-muted (4.80:1) is the faintest text the band supports. */
+  --band: #f4f1ea;
+  --hover: #f2efe8;
+
+  --radius: 4px;
+  --radius-sm: 3px;
+
   --font-serif: "Source Serif 4 Variable", Georgia, serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
@@ -45,6 +62,11 @@
   --accent: #7fb2dd;
   --accent-hover: #a3c9e8;
   --selection: #23384a;
+  /* 7.78:1 vs --bg, 7.23:1 vs --band, 6.46:1 vs --accent-warm-soft */
+  --accent-warm: #d99878;
+  --accent-warm-soft: #2e211a;
+  --band: #1a1a18;
+  --hover: #1e1e1b;
 }
 
 /* No-JS fallback: Base.astro's inline script is what normally sets
@@ -68,5 +90,9 @@
     --accent: #7fb2dd;
     --accent-hover: #a3c9e8;
     --selection: #23384a;
+    --accent-warm: #d99878;
+    --accent-warm-soft: #2e211a;
+    --band: #1a1a18;
+    --hover: #1e1e1b;
   }
 }

@@ -20,11 +20,21 @@ const { slug, title, description, date } = Astro.props;
 </li>
 
 <style>
+  /* The negative inline margin plus matching padding lets the hover tint bleed
+     just past the text edge, so the row reads as a surface rather than as a
+     highlight clipped to the words. --space-4 is 1rem, which stays inside the
+     page's --space-6 gutter at every width. */
   li {
     display: grid;
     gap: var(--space-1) var(--space-6);
-    padding: var(--space-4) 0;
+    margin: 0 calc(-1 * var(--space-4));
+    padding: var(--space-4);
     border-bottom: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    transition: background-color 120ms ease;
+  }
+  li:hover {
+    background: var(--hover);
   }
   @media (min-width: 40rem) {
     li {
@@ -39,8 +49,10 @@ const { slug, title, description, date } = Astro.props;
     font-size: var(--fs-lg);
     color: var(--ink);
     text-decoration: none;
+    transition: color 120ms ease;
   }
-  a:hover {
+  a:hover,
+  li:hover a {
     color: var(--accent);
   }
   p {

@@ -57,6 +57,20 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
+/* Section eyebrow - the small clay label that sits above each list. Shared by
+   the home page's section headings and the year headers on /publications and
+   /blog so all three pages read as one system. One of only three places
+   --accent-warm is allowed; see tokens.css. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

@@ -12,7 +12,9 @@ describe("publications page", () => {
   });
 
   it("groups by year, newest first", () => {
-    const years = [...html.matchAll(/<h2 class="mono"[^>]*>(\d{4})</g)].map((m) =>
+    // Match the year headings by their content rather than their class - the
+    // class is presentational and has already changed once (mono -> eyebrow).
+    const years = [...html.matchAll(/<h2[^>]*>(\d{4})</g)].map((m) =>
       Number(m[1]),
     );
     expect(years).toEqual([...years].sort((a, b) => b - a));

@@ -14,7 +14,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))].sort(
   {
     years.map((year) => (
       <section>
-        <h2 class="mono">{year}</h2>
+        <h2 class="eyebrow">{year}</h2>
         <ul>
           {posts
             .filter((post) => post.data.date.getUTCFullYear() === year)
@@ -39,11 +39,10 @@ const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))].sort(
     margin: var(--space-12) 0 var(--space-8);
   }
   h2 {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    color: var(--ink-faint);
-    letter-spacing: 0.08em;
-    margin: var(--space-8) 0 0;
+    margin: var(--space-8) 0 var(--space-2);
+    padding-bottom: var(--space-2);
+    max-width: var(--w-prose);
+    border-bottom: 1px solid var(--rule-strong);
   }
   ul {
     list-style: none;

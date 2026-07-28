@@ -57,8 +57,11 @@ const isCurrent = (href: string) =>
   .links a[aria-current="page"] {
     color: var(--ink);
   }
+  /* Clay marker for the current page - one of only three uses of
+     --accent-warm. Replaces the old text-decoration underline so the mark
+     sits at a consistent distance regardless of descenders. */
   .links a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+    border-bottom: 2px solid var(--accent-warm);
+    padding-bottom: 3px;
   }
 </style>
