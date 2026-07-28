@@ -30,8 +30,8 @@ describe("home page", () => {
 
   it("ships the CV and headshot", () => {
     expect(existsSync("dist/Haolin_Li_CV.pdf")).toBe(true);
-    expect(existsSync("dist/haolin.svg")).toBe(true);
-    expect(html).toContain('src="/haolin.svg"');
+    expect(existsSync("dist/haolin.jpg")).toBe(true);
+    expect(html).toContain('src="/haolin.jpg"');
 
     // Magic-byte check: catches a truncated or corrupted PDF (e.g. a
     // zero-byte file) without asserting a size floor. The real CV is
