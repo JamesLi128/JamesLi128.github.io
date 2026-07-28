@@ -24,7 +24,11 @@
   --band: #f4f1ea;
   --hover: #f2efe8;
 
-  --radius: 4px;
+  /* --radius-lg is the hero band only; it is deliberately much rounder than
+     --radius-sm so the band reads as a soft panel rather than a boxed-in
+     rectangle. --radius-sm keeps the small elements (photo, hover rows,
+     badge, link chips) crisp. */
+  --radius-lg: 16px;
   --radius-sm: 3px;
 
   --font-serif: "Source Serif 4 Variable", Georgia, serif;
