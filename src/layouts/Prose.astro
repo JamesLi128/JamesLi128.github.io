@@ -3,14 +3,34 @@ import Base from "./Base.astro";
 import "../styles/prose.css";
 
 interface Props {
-  title: string;
+  // Direct-usage call style: <Prose title="..." description="...">.
+  title?: string;
   description?: string;
+  // Markdown-layout call style: when a `.md` page sets
+  // `layout: .../Prose.astro` in its frontmatter, Astro does NOT spread
+  // that frontmatter onto Astro.props directly — it nests all of it under
+  // Astro.props.frontmatter (confirmed against Astro 7's markdown
+  // vite-plugin: `renderComponent(result, 'Layout', Layout, { frontmatter:
+  // content, ... })`). That is the only way this layout is used today
+  // (src/pages/dev/math-test.md), so support it explicitly, while keeping
+  // the direct-props style above for robustness if this layout is ever
+  // used as a regular component too.
+  frontmatter?: {
+    title: string;
+    description?: string;
+  };
 }
 
-const { title, description } = Astro.props;
+const { frontmatter, title, description } = Astro.props;
+// Astro can't statically prove one of the two call styles supplied a
+// title, so fall back to "" to satisfy Base's required `title: string`
+// prop. In practice every current caller (the markdown frontmatter style)
+// always provides one.
+const pageTitle = frontmatter?.title ?? title ?? "";
+const pageDescription = frontmatter?.description ?? description;
 ---
 
-<Base title={title} description={description}>
+<Base title={pageTitle} description={pageDescription}>
   <article class="prose">
     <slot />
   </article>

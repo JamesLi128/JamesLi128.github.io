@@ -32,7 +32,33 @@ describe("publications page", () => {
 
   it("links out to arXiv and DOI", () => {
     expect(html).toContain("https://arxiv.org/abs/2510.12927");
-    expect(html).toContain("https://arxiv.org/abs/2410.16593");
     expect(html).toContain("ieeexplore.ieee.org");
+  });
+
+  it("never links to the mismatched EUSIPCO arXiv revision", () => {
+    // arxiv.org/abs/2410.16593 now resolves to a later revision of that
+    // paper (v6, retitled, with a different author list that no longer
+    // includes the site owner) - actively misleading if linked. The owner
+    // decided to drop the link entirely rather than point at a revision
+    // they're not on. This guards against it silently coming back.
+    expect(html).not.toContain("arxiv.org/abs/2410.16593");
+  });
+
+  it("renders the EUSIPCO entry with no links row", () => {
+    const eusipcoIndex = html.indexOf("Graph Sampling for Scalable and Expressive");
+    expect(eusipcoIndex).toBeGreaterThan(-1);
+    const nextLi = html.indexOf("<li", eusipcoIndex);
+    const entryHtml = html.slice(
+      eusipcoIndex,
+      nextLi === -1 ? undefined : nextLi,
+    );
+    expect(entryHtml).not.toMatch(/class="links"/);
+  });
+
+  it("restores the full venue strings for EUSIPCO and ICISCAE", () => {
+    expect(html).toContain("2025 33rd European Signal Processing Conference (EUSIPCO)");
+    expect(html).toContain(
+      "2022 IEEE 5th International Conference on Information Systems and Computer Aided Education (ICISCAE)",
+    );
   });
 });

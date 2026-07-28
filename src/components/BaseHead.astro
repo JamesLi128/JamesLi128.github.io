@@ -13,7 +13,15 @@ interface Props {
 }
 
 const { title, description = site.description, ogType = "website" } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Astro routes src/pages/404.astro as "/404/" (matching this project's
+// directory build format), but Astro treats 404 (and 500) as reserved
+// filenames and always emits them as a flat dist/404.html, never
+// dist/404/index.html. So Astro.url.pathname for that one page describes a
+// route that was never actually built - canonicalizing it as-is points at
+// a URL that 404s. Redirect just that case to the real output path.
+const canonicalPath =
+  Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname;
+const canonical = new URL(canonicalPath, Astro.site);
 const noindex = Astro.url.pathname.startsWith("/dev/");
 ---
 

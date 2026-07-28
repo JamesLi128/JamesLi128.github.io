@@ -28,15 +28,14 @@ export const publications: Publication[] = [
     title:
       "Graph Sampling for Scalable and Expressive Graph Neural Networks on Homophilic Graphs",
     authors: ["Haolin Li", "Haoyu Wang", "Luana Ruiz"],
-    venue: "European Signal Processing Conference (EUSIPCO)",
+    venue: "2025 33rd European Signal Processing Conference (EUSIPCO)",
     year: 2025,
-    links: { arxiv: "https://arxiv.org/abs/2410.16593" },
   },
   {
     title: "Implementation of pretrained CNNs on cancer detection",
     authors: ["Haolin Li"],
     venue:
-      "IEEE International Conference on Information Systems and Computer Aided Education (ICISCAE)",
+      "2022 IEEE 5th International Conference on Information Systems and Computer Aided Education (ICISCAE)",
     year: 2022,
     links: { doi: "https://ieeexplore.ieee.org/abstract/document/9927690" },
   },

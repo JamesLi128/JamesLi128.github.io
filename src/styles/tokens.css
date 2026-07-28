@@ -3,7 +3,7 @@
   --surface: #ffffff;
   --ink: #1a1a18;
   --ink-muted: #6b6a66;
-  --ink-faint: #93918a;
+  --ink-faint: #726e67; /* 4.86:1 vs --bg #fbfaf8, up from 3.02:1, meets WCAG AA */
   --rule: #e4e1da;
   --rule-strong: #cfccc3;
   --accent: #1f5c8c;
@@ -39,10 +39,34 @@
   --surface: #191918;
   --ink: #e8e6e0;
   --ink-muted: #9c9a93;
-  --ink-faint: #6e6c66;
+  --ink-faint: #827f78; /* 4.69:1 vs --bg #121211, up from 3.57:1, meets WCAG AA */
   --rule: #2b2b28;
   --rule-strong: #3d3c38;
   --accent: #7fb2dd;
   --accent-hover: #a3c9e8;
   --selection: #23384a;
+}
+
+/* No-JS fallback: Base.astro's inline script is what normally sets
+   data-theme from localStorage/matchMedia, but with JavaScript disabled
+   that script never runs and [data-theme] is never present. Without this,
+   a dark-OS reader with JS off would get the light theme by default,
+   contradicting "theme follows OS preference by default". Scoped to
+   :not([data-theme]) so it only ever applies in the no-attribute case -
+   the moment the toggle script sets data-theme (light OR dark), this block
+   stops matching entirely and the explicit choice above wins outright,
+   with no specificity fights. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #121211;
+    --surface: #191918;
+    --ink: #e8e6e0;
+    --ink-muted: #9c9a93;
+    --ink-faint: #827f78;
+    --rule: #2b2b28;
+    --rule-strong: #3d3c38;
+    --accent: #7fb2dd;
+    --accent-hover: #a3c9e8;
+    --selection: #23384a;
+  }
 }

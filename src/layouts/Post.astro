@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from "astro";
 import TableOfContents from "../components/TableOfContents.astro";
 import { formatDate } from "../lib/posts";
+import { site } from "../lib/site";
 import Base from "./Base.astro";
 import "../styles/prose.css";
 
@@ -15,7 +16,7 @@ interface Props {
 const { title, description, date, headings } = Astro.props;
 ---
 
-<Base title={title} description={description} ogType="article">
+<Base title={`${title} — ${site.name}`} description={description} ogType="article">
   <div class="post">
     <TableOfContents headings={headings} />
     <article class="prose">

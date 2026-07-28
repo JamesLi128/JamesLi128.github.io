@@ -18,9 +18,40 @@
     border-color: var(--rule-strong);
     color: var(--ink);
   }
-  :global(:root[data-theme="light"]) [data-icon-dark],
-  :global(:root[data-theme="dark"]) [data-icon-light] {
+  /* Each span names the theme a click would switch TO, not the current
+     theme - so the visible label is an action ("Dark" = go dark), not a
+     state indicator. Every rule below sets display explicitly (never
+     relies on an implicit default) so the three cases - no JS, no JS with
+     a dark OS, and JS with an explicit choice - can't fight each other. */
+  [data-icon-dark],
+  [data-icon-light] {
     display: none;
+  }
+
+  /* No JS: matches tokens.css's light-first default, so offer "Dark". */
+  [data-icon-dark] {
+    display: inline;
+  }
+
+  /* No JS, dark-OS reader: tokens.css falls back to the dark theme via
+     prefers-color-scheme, so offer "Light" instead. Scoped to
+     :not([data-theme]) so this never applies once the toggle script has
+     set an explicit theme - see tokens.css for the same guard. */
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) [data-icon-dark] {
+      display: none;
+    }
+    :global(:root:not([data-theme])) [data-icon-light] {
+      display: inline;
+    }
+  }
+
+  /* JS present: the explicit theme always wins, regardless of OS. */
+  :global(:root[data-theme="dark"]) [data-icon-dark] {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) [data-icon-light] {
+    display: inline;
   }
 </style>
 
