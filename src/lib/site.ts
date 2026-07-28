@@ -6,7 +6,7 @@ export const site = {
   description:
     "PhD student at George Mason University working on federated continual learning and distributionally robust optimization.",
   email: "hli54@gmu.edu",
-  photo: "/haolin.svg",
+  photo: "/haolin.jpg",
   links: {
     scholar: "https://scholar.google.com/citations?user=PLACEHOLDER",
     github: "https://github.com/JamesLi128",
