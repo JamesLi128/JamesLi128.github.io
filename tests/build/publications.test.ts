@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { publications } from "../../src/data/publications";
 
 const html = readFileSync("dist/publications/index.html", "utf8");
 
 describe("publications page", () => {
   it("lists every publication", () => {
-    expect(html).toContain("FedGTEA");
+    expect(html).toContain("Decouple and Distill");
     expect(html).toContain("Graph Sampling for Scalable and Expressive");
     expect(html).toContain("Implementation of pretrained CNNs");
   });
@@ -26,13 +27,31 @@ describe("publications page", () => {
     expect(html).not.toMatch(/<strong[^>]*>Hoda Bidkhori<\/strong>/);
   });
 
+  // The two tests below read their expectations out of publications.ts rather
+  // than hardcoding strings. The hardcoded versions asserted on a "Under
+  // review" status and an arXiv link that were later commented out of the
+  // data, which broke `npm test` - and therefore the deploy workflow, which
+  // gates on it - without anyone touching the tests. Deriving from the data
+  // means an entry losing a status or a link is a content change, not a test
+  // failure, while an entry that HAS one is still covered.
+
   it("shows review status where present", () => {
-    expect(html).toContain("Under review");
+    const statuses = publications
+      .map((publication) => publication.status)
+      .filter((status): status is string => Boolean(status));
+    for (const status of statuses) {
+      expect(html).toContain(status);
+    }
   });
 
-  it("links out to arXiv and DOI", () => {
-    expect(html).toContain("https://arxiv.org/abs/2510.12927");
-    expect(html).toContain("ieeexplore.ieee.org");
+  it("links out to every link set on a publication", () => {
+    const hrefs = publications
+      .flatMap((publication) => Object.values(publication.links ?? {}))
+      .filter((href): href is string => Boolean(href));
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      expect(html).toContain(href);
+    }
   });
 
   it("never links to the mismatched EUSIPCO arXiv revision", () => {
