@@ -16,13 +16,21 @@ export const AUTHOR = "Haolin Li";
 
 export const publications: Publication[] = [
   {
-    title:
-      "FedGTEA: Federated Class-Incremental Learning with Gaussian Task Embedding and Alignment",
+    title: "Logistic Regression with Distributionally Robust Error Control",
     authors: ["Haolin Li", "Hoda Bidkhori"],
-    venue: "AISTATS",
+    venue:
+      "2026 Winter Simulation Conference",
     year: 2026,
-    status: "Under review",
-    links: { arxiv: "https://arxiv.org/abs/2510.12927" },
+    // links: { doi: "https://ieeexplore.ieee.org/abstract/document/9927690" },
+  },
+  {
+    title:
+      "Decouple and Distill: Structured Gaussian Features for Federated Class-Incremental Learning",
+    authors: ["Haolin Li", "Hoda Bidkhori"],
+    venue: "Under Review",
+    year: 2026,
+    // status: "Under review",
+    // links: { arxiv: "https://arxiv.org/abs/2510.12927" },
   },
   {
     title:
@@ -39,4 +47,5 @@ export const publications: Publication[] = [
     year: 2022,
     links: { doi: "https://ieeexplore.ieee.org/abstract/document/9927690" },
   },
+  
 ];
