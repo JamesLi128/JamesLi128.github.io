@@ -1,0 +1,49 @@
+---
+import PublicationItem from "../components/PublicationItem.astro";
+import { publications } from "../data/publications";
+import Base from "../layouts/Base.astro";
+
+const sorted = [...publications].sort((a, b) => b.year - a.year);
+const years = [...new Set(sorted.map((p) => p.year))];
+---
+
+<Base
+  title="Publications — Haolin Li"
+  description="Publications by Haolin Li on federated learning, graph neural networks, and robust optimization."
+>
+  <h1>Publications</h1>
+  {
+    years.map((year) => (
+      <section>
+        <h2 class="mono">{year}</h2>
+        <ul>
+          {sorted
+            .filter((publication) => publication.year === year)
+            .map((publication) => (
+              <PublicationItem publication={publication} />
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--fs-2xl);
+    margin: var(--space-12) 0 var(--space-8);
+  }
+  h2 {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    margin: var(--space-8) 0 0;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--w-prose);
+  }
+</style>

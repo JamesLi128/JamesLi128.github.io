@@ -1,0 +1,17 @@
+export const katexMacros: Record<string, string> = {
+  "\\R": "\\mathbb{R}",
+  "\\N": "\\mathbb{N}",
+  "\\Z": "\\mathbb{Z}",
+  "\\E": "\\mathbb{E}",
+  "\\P": "\\mathbb{P}",
+  "\\1": "\\mathbf{1}",
+  "\\norm": "\\left\\lVert #1 \\right\\rVert",
+  "\\abs": "\\left\\lvert #1 \\right\\rvert",
+  "\\inner": "\\left\\langle #1, #2 \\right\\rangle",
+  "\\argmin": "\\operatorname*{arg\\,min}",
+  "\\argmax": "\\operatorname*{arg\\,max}",
+  "\\Tr": "\\operatorname{Tr}",
+  "\\Var": "\\operatorname{Var}",
+  "\\Cov": "\\operatorname{Cov}",
+  "\\eps": "\\varepsilon",
+};

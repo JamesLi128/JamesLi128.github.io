@@ -1,0 +1,51 @@
+---
+import { formatDate } from "../lib/posts";
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  date: Date;
+}
+
+const { slug, title, description, date } = Astro.props;
+---
+
+<li>
+  <time class="mono" datetime={date.toISOString()}>{formatDate(date)}</time>
+  <div>
+    <a href={`/blog/${slug}`}>{title}</a>
+    <p>{description}</p>
+  </div>
+</li>
+
+<style>
+  li {
+    display: grid;
+    gap: var(--space-1) var(--space-6);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 40rem) {
+    li {
+      grid-template-columns: 8rem minmax(0, 1fr);
+    }
+  }
+  time {
+    padding-top: 0.3em;
+  }
+  a {
+    font-family: var(--font-serif);
+    font-size: var(--fs-lg);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  p {
+    margin: var(--space-1) 0 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-muted);
+  }
+</style>

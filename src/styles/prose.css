@@ -1,0 +1,122 @@
+.prose {
+  max-width: var(--w-prose);
+  font-family: var(--font-serif);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+}
+
+.prose h2 {
+  font-size: var(--fs-xl);
+  margin: var(--space-12) 0 var(--space-3);
+}
+
+.prose h3 {
+  font-size: var(--fs-lg);
+  margin: var(--space-8) 0 var(--space-2);
+}
+
+.prose p {
+  margin: 0 0 var(--space-4);
+}
+
+.prose blockquote {
+  margin: var(--space-6) 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.prose pre {
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: var(--fs-sm);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose :where(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--space-2) 0;
+}
+
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+.prose {
+  counter-reset: thm;
+}
+
+.thm {
+  margin: var(--space-6) 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+}
+
+.thm-theorem,
+.thm-lemma,
+.thm-proposition,
+.thm-corollary,
+.thm-definition,
+.thm-remark {
+  counter-increment: thm;
+}
+
+.thm-head {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--space-2);
+}
+
+.thm-head::before {
+  content: attr(data-kind) " " counter(thm) ".";
+  margin-right: 0.4ch;
+}
+
+.thm-proof .thm-head::before {
+  content: attr(data-kind) ".";
+}
+
+.thm-head em {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.thm-theorem,
+.thm-proposition,
+.thm-lemma,
+.thm-corollary {
+  font-style: italic;
+}
+
+.thm-proof {
+  border-left-color: var(--rule);
+  color: var(--ink-muted);
+}
+
+.thm-proof > :last-child::after {
+  content: " ∎";
+}
+
+.thm > :last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,39 @@
+---
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "katex/dist/katex.min.css";
+import "../styles/global.css";
+import { site } from "../lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: "website" | "article";
+}
+
+const { title, description = site.description, ogType = "website" } = Astro.props;
+// Astro routes src/pages/404.astro as "/404/" (matching this project's
+// directory build format), but Astro treats 404 (and 500) as reserved
+// filenames and always emits them as a flat dist/404.html, never
+// dist/404/index.html. So Astro.url.pathname for that one page describes a
+// route that was never actually built - canonicalizing it as-is points at
+// a URL that 404s. Redirect just that case to the real output path.
+const canonicalPath =
+  Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname;
+const canonical = new URL(canonicalPath, Astro.site);
+const noindex = Astro.url.pathname.startsWith("/dev/");
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary" />
+<link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
