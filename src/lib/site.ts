@@ -11,6 +11,6 @@ export const site = {
     scholar: "https://scholar.google.com/citations?user=-SqH5IEAAAAJ&hl=en",
     github: "https://github.com/JamesLi128",
     linkedin: "https://www.linkedin.com/in/haolinli1228/",
-    cv: "/Haolin_Li_CV.pdf",
+    cv: "/CV.pdf",
   },
 } as const;
