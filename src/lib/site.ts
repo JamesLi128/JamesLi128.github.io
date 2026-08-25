@@ -8,9 +8,9 @@ export const site = {
   email: "hli54@gmu.edu",
   photo: "/haolin.jpg",
   links: {
-    // scholar: "https://scholar.google.com/citations?user=PLACEHOLDER",
-    // github: "https://github.com/JamesLi128",
-    // linkedin: "https://www.linkedin.com/in/PLACEHOLDER",
+    scholar: "https://scholar.google.com/citations?user=-SqH5IEAAAAJ&hl=en",
+    github: "https://github.com/JamesLi128",
+    linkedin: "https://www.linkedin.com/in/haolinli1228/",
     cv: "/Haolin_Li_CV.pdf",
   },
 } as const;
