@@ -214,7 +214,7 @@ The following are placeholders in the initial build, to be replaced by the owner
 - LinkedIn profile URL
 - Headshot image at `public/haolin.jpg`
 
-The CV PDF is carried over from the old repository as `public/Haolin_Li_CV.pdf`.
+The CV PDF is carried over from the old repository as `public/CV.pdf`.
 
 ## Content migration
 

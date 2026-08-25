@@ -161,7 +161,7 @@ export const site = {
     // scholar: "https://scholar.google.com/citations?user=PLACEHOLDER",
     // github: "https://github.com/JamesLi128",
     // linkedin: "https://www.linkedin.com/in/PLACEHOLDER",
-    cv: "/Haolin_Li_CV.pdf",
+    cv: "/CV.pdf",
   },
 } as const;
 ```
@@ -1909,7 +1909,7 @@ git commit -m "feat: publications data and listing page"
 ## Task 7: Home page
 
 **Files:**
-- Create: `src/pages/index.astro`, `public/haolin.svg` (placeholder), `public/Haolin_Li_CV.pdf`
+- Create: `src/pages/index.astro`, `public/haolin.svg` (placeholder), `public/CV.pdf`
 - Test: `tests/build/home.test.ts`
 
 **Interfaces:**
@@ -1919,13 +1919,13 @@ git commit -m "feat: publications data and listing page"
 - [ ] **Step 1: Copy the CV across from the old repository**
 
 ```bash
-git --git-dir=$HOME/Documents/Haolin-Li/.git show origin/master:public/Haolin_Li_CV.pdf > public/Haolin_Li_CV.pdf
+git --git-dir=$HOME/Documents/Haolin-Li/.git show origin/master:public/CV.pdf > public/CV.pdf
 ```
 
 Verify it is a valid PDF and non-trivial in size:
 
 ```bash
-file public/Haolin_Li_CV.pdf && ls -l public/Haolin_Li_CV.pdf
+file public/CV.pdf && ls -l public/CV.pdf
 ```
 
 Expected: reported as PDF, more than 10 KB.
@@ -2119,7 +2119,7 @@ describe("home page", () => {
     expect(html).toContain("scholar.google.com");
     expect(html).toContain("github.com/JamesLi128");
     expect(html).toContain("linkedin.com");
-    expect(html).toContain("/Haolin_Li_CV.pdf");
+    expect(html).toContain("/CV.pdf");
   });
 
   it("shows at most three selected publications", () => {
@@ -2129,7 +2129,7 @@ describe("home page", () => {
   });
 
   it("ships the CV and headshot", () => {
-    expect(existsSync("dist/Haolin_Li_CV.pdf")).toBe(true);
+    expect(existsSync("dist/CV.pdf")).toBe(true);
     expect(existsSync("dist/haolin.svg")).toBe(true);
     expect(html).toContain('src="/haolin.svg"');
   });

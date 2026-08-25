@@ -34,7 +34,7 @@ Always read posts through `getPublishedPosts()` in `src/lib/posts.ts`, never `ge
 
 **Publications** are not a collection — they are a plain typed array in `src/data/publications.ts`. The homepage shows the newest three (`sort by year, slice(0, 3)` inline in `src/pages/index.astro`); `/publications` shows all.
 
-**Site identity** (name, affiliation, email, photo, external links, canonical URL) is centralized in `src/lib/site.ts`. Change it there, not in pages. `links.scholar` and `links.linkedin` are still `PLACEHOLDER` URLs, and `public/Haolin_Li_CV.pdf` is a stub, not a real CV.
+**Site identity** (name, affiliation, email, photo, external links, canonical URL) is centralized in `src/lib/site.ts`. Change it there, not in pages. `links.scholar` and `links.linkedin` are still `PLACEHOLDER` URLs, and `public/CV.pdf` is a stub, not a real CV.
 
 ## Math and theorem environments
 

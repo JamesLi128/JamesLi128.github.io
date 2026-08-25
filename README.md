@@ -73,4 +73,4 @@ Kinds: `theorem`, `lemma`, `proposition`, `corollary`, `definition`, `remark` (a
 
 - **Headshot** — currently `public/haolin.svg`. Drop a new image into `public/` and point `photo` in `src/lib/site.ts` at it.
 - **Google Scholar and LinkedIn URLs** — `links.scholar` and `links.linkedin` in `src/lib/site.ts` are placeholder URLs and need to be replaced with the real profiles.
-- **CV** — `public/Haolin_Li_CV.pdf` is currently a 591-byte placeholder stub, not a real CV. Replace it with the actual PDF before publishing (the filename can stay the same, since `links.cv` in `src/lib/site.ts` points at `/Haolin_Li_CV.pdf`).
+- **CV** — `public/CV.pdf` is currently a 591-byte placeholder stub, not a real CV. Replace it with the actual PDF before publishing (the filename can stay the same, since `links.cv` in `src/lib/site.ts` points at `/CV.pdf`).

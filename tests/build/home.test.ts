@@ -19,7 +19,7 @@ describe("home page", () => {
     expect(html).toContain("scholar.google.com");
     expect(html).toContain("github.com/JamesLi128");
     expect(html).toContain("linkedin.com");
-    expect(html).toContain("/Haolin_Li_CV.pdf");
+    expect(html).toContain("/CV.pdf");
   });
 
   it("shows at most three selected publications", () => {
@@ -29,7 +29,7 @@ describe("home page", () => {
   });
 
   it("ships the CV and headshot", () => {
-    expect(existsSync("dist/Haolin_Li_CV.pdf")).toBe(true);
+    expect(existsSync("dist/CV.pdf")).toBe(true);
     expect(existsSync("dist/haolin.jpg")).toBe(true);
     expect(html).toContain('src="/haolin.jpg"');
 
@@ -37,7 +37,7 @@ describe("home page", () => {
     // zero-byte file) without asserting a size floor. The real CV is
     // currently a small 591-byte placeholder stub, so a size assertion
     // would fail today for reasons unrelated to any defect.
-    const cvHeader = readFileSync("dist/Haolin_Li_CV.pdf").subarray(0, 4).toString("ascii");
+    const cvHeader = readFileSync("dist/CV.pdf").subarray(0, 4).toString("ascii");
     expect(cvHeader).toBe("%PDF");
   });
 });
