@@ -37,11 +37,11 @@ Again, building this website is a rather simple job, but the cost is still not n
 
 ![](./cost.png)
 
-**ABOUT 50 BUCKS, WTF?** That's roughly 10 Costco roast chicken in the monetary system of a broke PhD student. **UNACCEPTABLE!!!!**
+**ABOUT 50 BUCKS in CREDITS!!** That's roughly 10 Costco roast chicken in the monetary system of a broke PhD student!
 
-Apparently, some big companies are thinking the same way I did. Tokenmaxing, after all, is just another KPI metric, so the performance team have something to analyze on. Now they are winding down on pushing the adoption of AI at workplace, to simply save money. 
+Apparently, some big companies are thinking the same way I do. Tokenmaxing, after all, is just another KPI metric, so the performance team have something to analyze on. Now they are winding down on pushing the adoption of AI at workplace, to simply save money. 
 
-The point is, hiring an AI is not necessarily cheaper than a hiring a human. **Even more importantly**, LLMs are not responsible for making mistakes, but if you are a *"strategic"* employer, you can shout at your workers and make them liable for the mistakes at your will. Not a nice thing to do tho. 
+The point is, hiring an AI is not necessarily cheaper than a hiring a human. **Even more importantly**, LLMs are not responsible for making mistakes, but if you are a *"strategic"* employer, you can always yell at your workers and make them liable for the mistakes at your will. Not a nice thing to do tho. 
 
 ## Reflection
 
